@@ -1,0 +1,43 @@
+# Melix
+
+> Melix is a macOS-native local AI runtime for Apple Silicon. It helps developers serve local models, tune LoRA adapters, benchmark Apple Silicon runs, and evaluate model outputs on their Mac.
+
+Melix is intended for local-first AI builders who want concrete model workflows on Apple Silicon: model serving, LoRA adapter workflows, local performance benchmarking, and evaluation runs. The product is currently alpha software.
+
+## Site
+
+- [Melix homepage](https://www.melix.run/): Public landing page for the Melix local AI runtime.
+- [English homepage](https://www.melix.run/?lang=en): English version of the homepage.
+- [Chinese homepage](https://www.melix.run/?lang=zh): Chinese version of the homepage.
+- [Sitemap](https://www.melix.run/sitemap.xml): Search index sitemap with language alternates.
+- [Robots policy](https://www.melix.run/robots.txt): Crawler access policy for the public site.
+
+## Product
+
+- [GitHub repository](https://github.com/Keith-CY/melix): Source repository and primary setup entry point for Melix.
+- [Getting started guide](https://github.com/Keith-CY/melix/blob/main/docs/getting-started.md): Setup documentation for local installation and first run.
+- [Issues](https://github.com/Keith-CY/melix/issues): Bug reports, implementation issues, and public project discussion.
+- [Discussions](https://github.com/Keith-CY/melix/discussions): Community discussion and product feedback.
+- [Milestones](https://github.com/Keith-CY/melix/milestones): Public roadmap and release planning.
+
+## Current Status
+
+- [Alpha status](https://www.melix.run/#status): Alpha software for local-first builders.
+- [Workflow evidence](https://www.melix.run/#workflow): Overview of the serve, LoRA adapter, benchmark, and evaluation workflow.
+- [Technical surface](https://www.melix.run/#specs): Runtime, LoRA, and measurement content for the website.
+
+## Key Terms
+
+- local AI workflows
+- Apple Silicon
+- macOS-native local AI runtime
+- local model serving
+- LoRA adapter tuning
+- Apple Silicon run benchmarking
+- model output evaluation
+- local-first development
+
+## Optional
+
+- [Logo](https://www.melix.run/logo.svg): Melix brand mark used for the site icon and social metadata.
+- [Web app manifest](https://www.melix.run/site.webmanifest): Browser install and app identity metadata.

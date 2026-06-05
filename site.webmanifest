@@ -1,0 +1,21 @@
+{
+  "name": "Melix",
+  "short_name": "Melix",
+  "description": "macOS-native local AI runtime for serving local models, tuning LoRA adapters, benchmarking Apple Silicon runs, and evaluating model outputs on your Mac.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "en-US",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fdfbf7",
+  "theme_color": "#fdfbf7",
+  "categories": ["developer", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# AI-readable site guide: https://www.melix.run/llms.txt
+Sitemap: https://www.melix.run/sitemap.xml
