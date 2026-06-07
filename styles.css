@@ -5,6 +5,8 @@
   --muted: #4f514a;
   --faint: #77796f;
   --rule: #d6d0c4;
+  --background-rule: rgba(8, 9, 6, 0.16);
+  --background-rule-width: 0.5px;
   --rule-strong: #080906;
   --lime: #ccff00;
   --lime-soft: #e4ff73;
@@ -42,9 +44,9 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  border-left: 1px solid var(--rule);
-  border-right: 1px solid var(--rule);
-  margin-inline: clamp(12px, 2.2vw, 36px);
+  border-left: var(--background-rule-width) solid var(--background-rule);
+  border-right: var(--background-rule-width) solid var(--background-rule);
+  margin-inline: clamp(8px, 1.15vw, 20px);
   z-index: 20;
 }
 
@@ -90,7 +92,7 @@ input {
   gap: 28px;
   min-height: 88px;
   padding: 0 clamp(26px, 3.4vw, 48px);
-  border-bottom: 1px solid var(--rule-strong);
+  border-bottom: var(--background-rule-width) solid var(--background-rule);
   background: rgba(253, 251, 247, 0.94);
   backdrop-filter: blur(10px);
 }
@@ -124,9 +126,11 @@ input {
 }
 
 .brand-mark img {
-  width: 64px;
-  height: 64px;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  object-position: center;
 }
 
 .brand-name {
@@ -212,7 +216,7 @@ input {
 
 .section-frame {
   position: relative;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: var(--background-rule-width) solid var(--background-rule);
   padding-inline: clamp(28px, 3.4vw, 54px);
 }
 
@@ -693,7 +697,7 @@ th {
 .roadmap {
   padding-top: 56px;
   padding-bottom: 56px;
-  border-top: 1px solid var(--rule-strong);
+  border-top: var(--background-rule-width) solid var(--background-rule);
 }
 
 .operators h2,
@@ -1026,7 +1030,7 @@ th {
 .status {
   padding-top: clamp(82px, 10vw, 150px);
   padding-bottom: clamp(82px, 10vw, 150px);
-  border-top: 1px solid var(--rule-strong);
+  border-top: var(--background-rule-width) solid var(--background-rule);
 }
 
 .section-kicker {
