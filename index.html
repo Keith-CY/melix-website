@@ -3,42 +3,44 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Melix | Local AI Workflows on Apple Silicon</title>
+    <title>Melix | Local MLX Workflows on Apple Silicon</title>
     <meta
       name="description"
-      content="Melix is a macOS-native local AI runtime for serving local models, tuning LoRA adapters, benchmarking Apple Silicon runs, and evaluating model outputs on your Mac."
+      content="Melix is a macOS-native local AI studio for MLX model serving, LoRA fine-tuning, benchmarking, and evaluation on Apple Silicon."
     />
     <meta
       name="keywords"
-      content="local AI workflows, Apple Silicon AI, macOS AI runtime, model serving, LoRA tuning, AI benchmarking, AI evaluation, private local AI"
+      content="MLX workflows, Apple Silicon AI, macOS AI studio, local AI, MLX model serving, LoRA fine-tuning, AI benchmarks, AI evaluation"
     />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Random Walk" />
     <link rel="canonical" href="https://www.melix.run/" />
-    <link rel="alternate" hreflang="en" href="https://www.melix.run/?lang=en" />
-    <link rel="alternate" hreflang="zh-Hans" href="https://www.melix.run/?lang=zh" />
-    <link rel="alternate" hreflang="x-default" href="https://www.melix.run/" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:title" content="Melix | Local AI Workflows on Apple Silicon" />
+    <meta property="og:title" content="Melix | Local MLX Workflows on Apple Silicon" />
     <meta
       property="og:description"
-      content="Serve models, tune LoRA adapters, benchmark runs, and evaluate outputs locally on Apple Silicon."
+      content="Serve MLX models, train LoRA adapters, compare benchmark runs, and export evaluation artifacts locally on your Mac."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.melix.run/" />
     <meta property="og:site_name" content="Melix" />
-    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://www.melix.run/logo.svg" />
-    <meta property="og:image:alt" content="Melix local AI runtime logo" />
+    <meta property="og:image:alt" content="Melix logo" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Melix | Local AI Workflows on Apple Silicon" />
+    <meta name="twitter:title" content="Melix | Local MLX Workflows on Apple Silicon" />
     <meta
       name="twitter:description"
-      content="A macOS-native local AI runtime for model serving, LoRA adapter tuning, Apple Silicon benchmarking, and evaluation workflows."
+      content="A local MLX studio for model serving, LoRA tuning, benchmarking, and evaluation workflows on Apple Silicon."
     />
     <meta name="twitter:image" content="https://www.melix.run/logo.svg" />
     <meta name="theme-color" content="#fdfbf7" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -48,8 +50,8 @@
             "@id": "https://www.melix.run/#website",
             "url": "https://www.melix.run/",
             "name": "Melix",
-            "description": "Melix is a macOS-native local AI runtime for serving local models, tuning LoRA adapters, benchmarking Apple Silicon runs, and evaluating model outputs on your Mac.",
-            "inLanguage": ["en", "zh-Hans"],
+            "description": "Melix is a macOS-native local AI studio for MLX model serving, LoRA fine-tuning, benchmarking, and evaluation on Apple Silicon.",
+            "inLanguage": "en",
             "publisher": { "@id": "https://www.melix.run/#organization" }
           },
           {
@@ -65,11 +67,11 @@
             "name": "Melix",
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "macOS",
-            "softwareVersion": "0.1 alpha",
+            "softwareVersion": "0.5.0",
             "url": "https://www.melix.run/",
             "downloadUrl": "https://github.com/Keith-CY/melix",
             "codeRepository": "https://github.com/Keith-CY/melix",
-            "description": "A local AI workflow runtime for Apple Silicon developers to serve models, tune LoRA adapters, benchmark runs, and evaluate outputs on macOS.",
+            "description": "A local MLX workflow studio for Apple Silicon developers to serve models, train LoRA adapters, benchmark runs, and evaluate outputs on macOS.",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -83,178 +85,336 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" aria-label="Melix navigation">
       <a class="brand" href="#top" aria-label="Melix home">
         <span class="brand-mark" aria-hidden="true">
           <img src="logo.svg" alt="" />
         </span>
-        <span class="brand-copy">
-          <strong>melix.app</strong>
-          <span data-i18n="brandStatus">local engine v0.1 alpha</span>
-        </span>
+        <span class="brand-name">Melix</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#workflow" data-i18n="navWorkflow">Workflow</a>
-        <a href="#instrument" data-i18n="navInstrument">Instrument</a>
-        <a href="#specs" data-i18n="navSpecs">Specs</a>
-        <a href="#status" data-i18n="navStatus">Status</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+
+      <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+        <a href="#product">Product</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#docs">Docs</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#about">About</a>
       </nav>
 
       <div class="header-actions">
-        <a class="header-cta" href="https://github.com/Keith-CY/melix" data-i18n="headerCta">github_clone --arm64</a>
-        <button class="language-toggle" id="languageToggle" type="button" data-i18n="languageToggle">中文</button>
+        <a class="header-cta" href="#docs">Get Started <span aria-hidden="true">-&gt;</span></a>
+        <a class="github-link" href="#github" data-site-link="github" rel="noreferrer">GitHub</a>
       </div>
     </header>
 
     <main id="main">
       <section class="hero section-frame" id="top" aria-labelledby="hero-title">
-        <div class="hero-copy reveal">
-          <p class="eyebrow" data-i18n="heroEyebrow">LOCAL AI RUNTIME / APPLE SILICON</p>
-          <h1 id="hero-title" data-i18n="heroTitle">Run local AI workflows on Apple Silicon.</h1>
-          <p class="hero-lede" data-i18n="heroLede">
-            Melix provides a native macOS runtime for serving local models, tuning LoRA adapters, benchmarking Apple Silicon runs, and evaluating model outputs. Designed for local-first development, with workflow artifacts kept on the Mac you control.
+        <div class="hero-copy">
+          <h1 id="hero-title">Your Mac. Your MLX models. One measured workflow.</h1>
+          <p class="hero-lede">
+            Melix turns fragmented local AI work into a single, repeatable studio on Apple Silicon.
+          </p>
+          <p class="hero-body">
+            Serve locally. Tune with LoRA. Benchmark with rigor. Evaluate and export. No cloud. No subscriptions. No data leaves your Mac.
           </p>
 
           <div class="hero-actions" aria-label="Primary actions">
-            <a class="btn btn-primary" href="https://github.com/Keith-CY/melix" data-i18n="primaryCta">Start locally</a>
-            <a class="btn btn-link" href="#workflow" data-i18n="secondaryCta">Inspect workflow evidence</a>
+            <a class="btn btn-primary" href="#docs">Get Started <span aria-hidden="true">-&gt;</span></a>
+            <a class="btn btn-secondary" href="#benchmarks">View Benchmarks</a>
           </div>
 
-          <dl class="proof-strip" aria-label="Melix product facts">
-            <div>
-              <dt>0</dt>
-              <dd data-i18n="proofCloud">LLM API keys</dd>
-            </div>
-            <div>
-              <dt>4</dt>
-              <dd data-i18n="proofLoop">workflow phases</dd>
-            </div>
-            <div>
-              <dt>arm64</dt>
-              <dd data-i18n="proofTarget">native Apple Silicon target</dd>
-            </div>
-          </dl>
+          <ul class="facts" aria-label="Melix product facts">
+            <li>Native macOS app + CLI</li>
+            <li>Apple Silicon optimized</li>
+            <li>100% local</li>
+            <li>No subscriptions</li>
+          </ul>
         </div>
 
-        <section class="instrument-console reveal delay-1" id="instrument" aria-label="Melix instrument console preview">
-          <div class="console-topbar">
-            <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="console-title">melix-core-worker</span>
-            <span class="console-state"><i></i> local only</span>
-          </div>
-
-          <div class="console-grid">
-            <aside class="console-rail" aria-label="Run inventory">
-              <p class="rail-label">models</p>
-              <button class="rail-item active" type="button">llama-3.1-8b-q4_k_m</button>
-              <button class="rail-item" type="button">mistral-7b-v0.3</button>
-              <button class="rail-item" type="button">qwen2.5-coder-7b</button>
-
-              <p class="rail-label rail-gap">adapters</p>
-              <button class="rail-item active" type="button">support-tone-v07</button>
-              <button class="rail-item" type="button">rank-16-checkpoint</button>
-            </aside>
-
-            <div class="console-main">
-              <div class="run-header">
-                <div>
-                  <span class="micro-label">evaluation run</span>
-                  <strong>unified-evaluation-suite</strong>
-                </div>
-                <span class="run-badge">68%</span>
-              </div>
-
-              <div class="progress-track" aria-label="Evaluation progress"><span></span></div>
-
-              <div class="metric-grid" aria-label="Runtime metrics">
-                <article>
-                  <span>endpoint</span>
-                  <strong>localhost:8080</strong>
-                </article>
-                <article>
-                  <span>target</span>
-                  <strong>M3 Max / Metal</strong>
-                </article>
-                <article>
-                  <span>tokens/sec</span>
-                  <strong>61.8</strong>
-                </article>
-                <article>
-                  <span>p95 latency</span>
-                  <strong>184 ms</strong>
-                </article>
-                <article>
-                  <span>eval set</span>
-                  <strong>regression-core</strong>
-                </article>
-                <article class="positive">
-                  <span>score delta</span>
-                  <strong>+7.4%</strong>
-                </article>
-              </div>
-
-              <pre class="run-log" aria-label="Local workflow command log"><code>$ melix serve --model llama-3.1-8b --target metal
-$ melix lora attach support-tone-v07 --rank 16
-$ melix eval run regression-core --compare baseline
-local-first: prompts, adapters, and outputs stay in project artifacts</code></pre>
+        <div class="hero-capabilities" aria-label="Melix core capabilities">
+          <article>
+            <span class="capability-index">01</span>
+            <div>
+              <h2>Local-first MLX serving</h2>
+              <p>Run MLX models entirely on device with project-owned endpoints and artifacts.</p>
             </div>
+          </article>
+          <article>
+            <span class="capability-index">02</span>
+            <div>
+              <h2>LoRA fine-tuning</h2>
+              <p>Parameter-efficient tuning with repeatable local runs and adapter records.</p>
+            </div>
+          </article>
+          <article>
+            <span class="capability-index">03</span>
+            <div>
+              <h2>Benchmark comparison</h2>
+              <p>Track performance across MLX models, configs, datasets, and hardware.</p>
+            </div>
+          </article>
+          <article>
+            <span class="capability-index">04</span>
+            <div>
+              <h2>Evaluation artifacts</h2>
+              <p>Generate reports and exports that make local model changes auditable.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="studio section-frame" id="product" aria-labelledby="studio-title">
+        <div class="studio-window" aria-label="Melix Studio product preview">
+          <div class="window-bar">
+            <span class="traffic-dot red"></span>
+            <span class="traffic-dot amber"></span>
+            <span class="traffic-dot green"></span>
+            <strong id="studio-title">Melix Studio</strong>
           </div>
-        </section>
+
+          <div class="studio-grid">
+            <section class="panel model-registry" aria-labelledby="registry-title">
+              <div class="panel-heading">
+                <h2 id="registry-title">MLX Model Registry</h2>
+                <button type="button">Filter</button>
+              </div>
+              <label class="search-label" for="modelSearch">Search models</label>
+              <input id="modelSearch" type="search" placeholder="Search MLX models..." />
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Type</th>
+                    <th>Size</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="active-row">
+                    <td>mlx-community/Mistral-7B-Instruct-v0.3</td>
+                    <td>MLX</td>
+                    <td>4.2 GB</td>
+                    <td>Jun 8</td>
+                  </tr>
+                  <tr>
+                    <td>mlx-community/Llama-3.2-3B-Instruct</td>
+                    <td>MLX</td>
+                    <td>2.4 GB</td>
+                    <td>Jun 7</td>
+                  </tr>
+                  <tr>
+                    <td>mlx-community/Qwen2.5-Coder-7B-Instruct</td>
+                    <td>MLX</td>
+                    <td>4.7 GB</td>
+                    <td>Jun 6</td>
+                  </tr>
+                  <tr>
+                    <td>support-tone-lora-r16</td>
+                    <td>LoRA</td>
+                    <td>184 MB</td>
+                    <td>Jun 5</td>
+                  </tr>
+                  <tr>
+                    <td>mlx-community/Phi-3.5-mini-instruct</td>
+                    <td>MLX</td>
+                    <td>2.2 GB</td>
+                    <td>Jun 4</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="panel-actions">
+                <button type="button">+ Add MLX Model</button>
+                <button type="button">Import Folder</button>
+              </div>
+            </section>
+
+            <section class="panel active-server" aria-labelledby="server-title">
+              <div class="panel-heading split">
+                <h2 id="server-title">Active Local Server</h2>
+                <span class="status-pill">Running</span>
+              </div>
+              <dl class="server-stats">
+                <div>
+                  <dt>Model</dt>
+                  <dd>Mistral-7B-Instruct-v0.3</dd>
+                </div>
+                <div>
+                  <dt>Runtime</dt>
+                  <dd>MLX / Metal</dd>
+                </div>
+                <div>
+                  <dt>Endpoint</dt>
+                  <dd>localhost:11434/v1</dd>
+                </div>
+                <div>
+                  <dt>Context</dt>
+                  <dd>4096</dd>
+                </div>
+                <div>
+                  <dt>Requests</dt>
+                  <dd>1,248</dd>
+                </div>
+              </dl>
+              <div class="chat-panel" aria-label="Local chat preview">
+                <div class="chat-toolbar">
+                  <span>Chat</span>
+                  <button type="button">Clear</button>
+                </div>
+                <div class="chat-message user">Explain rotary positional embeddings in simple terms.</div>
+                <div class="chat-message assistant">
+                  Rotary positional embeddings help attention compare token positions by rotating vector pairs, preserving relative position signals as sequences get longer.
+                </div>
+                <form class="chat-form">
+                  <label class="search-label" for="chatInput">Message</label>
+                  <input id="chatInput" type="text" placeholder="Type a message..." />
+                  <button type="submit">Send</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="panel benchmark-panel" id="benchmarks" aria-labelledby="benchmark-title">
+              <div class="panel-heading split">
+                <h2 id="benchmark-title">Benchmarks / Evaluation</h2>
+                <button type="button">Compare</button>
+              </div>
+              <div class="tabs" role="tablist" aria-label="Benchmark views">
+                <button class="active" type="button" aria-selected="true">Results</button>
+                <button type="button" aria-selected="false">Runs</button>
+                <button type="button" aria-selected="false">Datasets</button>
+                <button type="button" aria-selected="false">Exports</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Score</th>
+                    <th>95% CI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="active-row">
+                    <td>Mistral-7B-Instruct-v0.3</td>
+                    <td>8.48</td>
+                    <td>+/- 0.12</td>
+                  </tr>
+                  <tr>
+                    <td>Qwen2.5-Coder-7B-Instruct</td>
+                    <td>8.17</td>
+                    <td>+/- 0.15</td>
+                  </tr>
+                  <tr>
+                    <td>Llama-3.2-3B-Instruct</td>
+                    <td>7.83</td>
+                    <td>+/- 0.13</td>
+                  </tr>
+                  <tr>
+                    <td>Phi-3.5-mini-instruct</td>
+                    <td>6.91</td>
+                    <td>+/- 0.14</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="mini-chart" aria-label="Score trend chart">
+                <span style="height: 55%"></span>
+                <span style="height: 68%"></span>
+                <span style="height: 62%"></span>
+                <span style="height: 77%"></span>
+                <span style="height: 71%"></span>
+                <span style="height: 85%"></span>
+              </div>
+              <div class="panel-actions">
+                <a href="#benchmarks-proof">View Report</a>
+                <button type="button">Export Results</button>
+              </div>
+            </section>
+          </div>
+
+          <footer class="system-bar">
+            <span>System: Mac Studio (M2 Ultra)</span>
+            <span>Memory: 192 GB</span>
+            <span>GPU: 76%</span>
+            <strong>Local</strong>
+          </footer>
+        </div>
+
+        <ol class="command-path" aria-label="Melix command workflow">
+          <li class="complete">
+            <code>$ melix models add --source mlx Mistral-7B-Instruct-v0.3</code>
+            <span>Model registry</span>
+          </li>
+          <li class="complete">
+            <code>$ melix serve --runtime mlx --model Mistral-7B-Instruct-v0.3</code>
+            <span>Local server</span>
+          </li>
+          <li class="current">
+            <code>$ melix lora train --config tone.yml</code>
+            <span>LoRA training</span>
+          </li>
+          <li>
+            <code>$ melix benchmark run --suite mt-bench</code>
+            <span>Benchmark</span>
+          </li>
+          <li>
+            <code>$ melix eval export --format report.md,json</code>
+            <span>Evaluation export</span>
+          </li>
+        </ol>
       </section>
 
       <section class="thesis section-frame" aria-labelledby="thesis-title">
-        <p class="section-kicker" data-i18n="thesisKicker">why local</p>
-        <h2 id="thesis-title" data-i18n="thesisTitle">Local execution changes the development loop.</h2>
+        <p class="section-kicker">why local</p>
+        <h2 id="thesis-title">Local execution changes the development loop.</h2>
         <div class="thesis-grid">
           <article>
             <span>01</span>
-            <h3 data-i18n="thesisOneTitle">Local execution by default</h3>
-            <p data-i18n="thesisOneBody">Run model serving, adapter tuning, benchmarks, and evaluations on your Mac. Keep prompts, adapters, benchmark outputs, and eval artifacts in a local workflow.</p>
+            <h3>Local execution by default</h3>
+            <p>Run model serving, adapter tuning, benchmarks, and evaluations on your Mac. Keep prompts, adapters, benchmark outputs, and eval artifacts in a local workflow.</p>
           </article>
           <article>
             <span>02</span>
-            <h3 data-i18n="thesisTwoTitle">Fast iteration</h3>
-            <p data-i18n="thesisTwoBody">Serve a model, test an adapter, run an evaluation, and compare results without waiting on hosted inference queues or remote experiment infrastructure.</p>
+            <h3>Fast iteration</h3>
+            <p>Serve a model, test an adapter, run an evaluation, and compare results without waiting on hosted inference queues or remote experiment infrastructure.</p>
           </article>
           <article>
             <span>03</span>
-            <h3 data-i18n="thesisThreeTitle">Reproducible workflow state</h3>
-            <p data-i18n="thesisThreeBody">Track the model, target hardware, adapter, benchmark settings, eval set, and output metrics behind each run.</p>
+            <h3>Reproducible workflow state</h3>
+            <p>Track the model, target hardware, adapter, benchmark settings, eval set, and output metrics behind each run.</p>
           </article>
         </div>
       </section>
 
-      <section class="workflow section-frame" id="workflow" aria-labelledby="workflow-title">
+      <section class="workflow section-frame" id="workflow-ledger" aria-labelledby="workflow-title">
         <div class="section-heading">
-          <p class="section-kicker" data-i18n="workflowKicker">workflow ledger</p>
-          <h2 id="workflow-title" data-i18n="workflowTitle">One local workflow from model to measurement.</h2>
-          <p data-i18n="workflowIntro">Serve the model, attach the adapter, benchmark the run, evaluate the output, and inspect the evidence locally.</p>
+          <p class="section-kicker">workflow ledger</p>
+          <h2 id="workflow-title">One local workflow from model to measurement.</h2>
+          <p>Serve the model, attach the adapter, benchmark the run, evaluate the output, and inspect the evidence locally.</p>
         </div>
 
         <div class="ledger-layout">
           <div class="ledger-list" role="tablist" aria-label="Melix workflow phases">
             <button class="ledger-row active" type="button" role="tab" aria-selected="true" data-ledger="serve">
               <span>01</span>
-              <strong data-i18n="ledgerServeTitle">Model serving</strong>
-              <em data-i18n="ledgerServeMeta">local endpoint / model config / native Apple Silicon target</em>
+              <strong>Model serving</strong>
+              <em>local endpoint / model config / native Apple Silicon target</em>
             </button>
             <button class="ledger-row" type="button" role="tab" aria-selected="false" data-ledger="benchmark">
               <span>02</span>
-              <strong data-i18n="ledgerBenchmarkTitle">Apple Silicon run benchmarking</strong>
-              <em data-i18n="ledgerBenchmarkMeta">throughput / latency / memory pressure</em>
+              <strong>Apple Silicon run benchmarking</strong>
+              <em>throughput / latency / memory pressure</em>
             </button>
             <button class="ledger-row" type="button" role="tab" aria-selected="false" data-ledger="lora">
               <span>03</span>
-              <strong data-i18n="ledgerLoraTitle">LoRA adapter workflow</strong>
-              <em data-i18n="ledgerLoraMeta">dataset / rank / checkpoint tracking</em>
+              <strong>LoRA adapter workflow</strong>
+              <em>dataset / rank / checkpoint tracking</em>
             </button>
             <button class="ledger-row" type="button" role="tab" aria-selected="false" data-ledger="evaluate">
               <span>04</span>
-              <strong data-i18n="ledgerEvaluateTitle">Evaluation runs</strong>
-              <em data-i18n="ledgerEvaluateMeta">eval set / output score / regression delta</em>
+              <strong>Evaluation runs</strong>
+              <em>eval set / output score / regression delta</em>
             </button>
           </div>
 
@@ -262,23 +422,23 @@ local-first: prompts, adapters, and outputs stay in project artifacts</code></pr
         </div>
       </section>
 
-      <section class="specs section-frame" id="specs" aria-labelledby="specs-title">
+      <section class="specs section-frame" id="technical-surface" aria-labelledby="specs-title">
         <div class="section-heading compact">
-          <p class="section-kicker" data-i18n="specsKicker">technical surface</p>
-          <h2 id="specs-title" data-i18n="specsTitle">Built like a datasheet, not a promise deck.</h2>
+          <p class="section-kicker">technical surface</p>
+          <h2 id="specs-title">Built like a datasheet, not a promise deck.</h2>
         </div>
 
         <div class="spec-grid" aria-label="Melix technical specifications">
           <article>
-            <h3 data-i18n="specRuntime">Runtime</h3>
+            <h3>Runtime</h3>
             <ul>
-              <li>MLX / GGUF model contexts</li>
+              <li>MLX model contexts</li>
               <li>Metal-targeted local execution</li>
               <li>localhost endpoints for app loops</li>
             </ul>
           </article>
           <article>
-            <h3 data-i18n="specTraining">LoRA</h3>
+            <h3>LoRA</h3>
             <ul>
               <li>adapter rank and checkpoint ledger</li>
               <li>dataset locality by project path</li>
@@ -286,7 +446,7 @@ local-first: prompts, adapters, and outputs stay in project artifacts</code></pr
             </ul>
           </article>
           <article>
-            <h3 data-i18n="specMeasurement">Measurement</h3>
+            <h3>Measurement</h3>
             <ul>
               <li>tokens/sec and p95 latency</li>
               <li>memory and run deltas</li>
@@ -296,24 +456,155 @@ local-first: prompts, adapters, and outputs stay in project artifacts</code></pr
         </div>
       </section>
 
+      <section class="proof section-frame" id="benchmarks-proof" aria-labelledby="proof-title">
+        <div>
+          <h2 id="proof-title">See the proof</h2>
+          <p>Independent benchmarks and real results from local Apple Silicon hardware.</p>
+          <a href="#benchmarks">View Benchmarks <span aria-hidden="true">-&gt;</span></a>
+        </div>
+        <dl>
+          <div>
+            <dt>MT-Bench</dt>
+            <dd><strong>8.48</strong> Mistral-7B-Instruct-v0.3 on Mac Studio</dd>
+          </div>
+          <div>
+            <dt>Arena Hard</dt>
+            <dd><strong>58.3%</strong> win rate for top local run</dd>
+          </div>
+          <div>
+            <dt>Tokens / sec</dt>
+            <dd><strong>112.6</strong> at 4k context</dd>
+          </div>
+          <div>
+            <dt>Runs</dt>
+            <dd><strong>247</strong> across 12 datasets and 6 models</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="operators section-frame" id="about" aria-labelledby="operators-title">
+        <div class="operator-intro">
+          <h2 id="operators-title">Built for local MLX operators</h2>
+          <p>Choose the local loop you run most often.</p>
+        </div>
+        <div class="operator-ledger-wrap">
+          <div class="operator-ledger" aria-label="Operator paths for local MLX workflows">
+            <div class="operator-axis-list" aria-hidden="true">
+              <p>Operator paths</p>
+              <p>Task</p>
+              <p>Melix loop</p>
+              <p>Evidence</p>
+            </div>
+            <article class="operator-path operator-path-local">
+              <header class="operator-path-head">
+                <span>PATH 01 / LOCAL APPS</span>
+                <span class="operator-check" aria-label="Ready">OK</span>
+              </header>
+              <div class="operator-path-cell operator-task" data-label="Task">
+                <h3>Build local apps</h3>
+                <p>Wire local MLX serving into app loops.</p>
+              </div>
+              <div class="operator-path-cell operator-loop-cell" data-label="Melix loop">
+                <a class="operator-loop" href="#workflow-ledger">
+                  <code>models add -&gt; serve -&gt; chat</code>
+                  <span aria-hidden="true">-&gt;</span>
+                </a>
+              </div>
+              <div class="operator-path-cell operator-evidence" data-label="Evidence">
+                <p>local endpoint, request log, reproducible run state</p>
+              </div>
+            </article>
+            <article class="operator-path operator-path-model">
+              <header class="operator-path-head">
+                <span>PATH 02 / MODEL WORK</span>
+                <span class="operator-check" aria-label="Ready">OK</span>
+              </header>
+              <div class="operator-path-cell operator-task" data-label="Task">
+                <h3>Tune and compare models</h3>
+                <p>Train LoRA and compare adapters.</p>
+              </div>
+              <div class="operator-path-cell operator-loop-cell" data-label="Melix loop">
+                <a class="operator-loop" href="#workflow-ledger">
+                  <code>lora train -&gt; benchmark run -&gt; compare</code>
+                  <span aria-hidden="true">-&gt;</span>
+                </a>
+              </div>
+              <div class="operator-path-cell operator-evidence" data-label="Evidence">
+                <p>score deltas, latency, adapter artifacts</p>
+              </div>
+            </article>
+            <article class="operator-path operator-path-evals">
+              <header class="operator-path-head">
+                <span>PATH 03 / PRIVATE EVALS</span>
+                <span class="operator-check" aria-label="Ready">OK</span>
+              </header>
+              <div class="operator-path-cell operator-task" data-label="Task">
+                <h3>Evaluate private research</h3>
+                <p>Test prompts and models without remote services.</p>
+              </div>
+              <div class="operator-path-cell operator-loop-cell" data-label="Melix loop">
+                <a class="operator-loop" href="#workflow-ledger">
+                  <code>eval run -&gt; export report</code>
+                  <span aria-hidden="true">-&gt;</span>
+                </a>
+              </div>
+              <div class="operator-path-cell operator-evidence" data-label="Evidence">
+                <p>markdown/json exports, local dataset path, no data leaves Mac</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="operator-actions" aria-label="Operator links">
+          <a href="#benchmarks-proof">View benchmarks <span aria-hidden="true">-&gt;</span></a>
+          <a href="#docs">Read docs <span aria-hidden="true">-&gt;</span></a>
+        </div>
+      </section>
+
+      <section class="local-studio section-frame" id="docs" aria-labelledby="docs-title">
+        <div>
+          <p class="section-label">Docs</p>
+          <h2 id="docs-title">Everything you need in one local studio</h2>
+        </div>
+        <a class="local-badge" href="#github" data-site-link="github">100% Local</a>
+      </section>
+
+      <section class="roadmap section-frame" id="roadmap" aria-labelledby="roadmap-title">
+        <p class="section-label">Roadmap</p>
+        <h2 id="roadmap-title">A native MLX studio for the full Apple Silicon loop.</h2>
+        <p>
+          Melix is moving toward richer runtime operations, stronger evaluation workflows, better packaging, and more native operator polish.
+        </p>
+      </section>
+
       <section class="status section-frame" id="status" aria-labelledby="status-title">
         <div>
-          <p class="section-kicker" data-i18n="statusKicker">status</p>
-          <h2 id="status-title" data-i18n="statusTitle">Alpha software for local-first builders.</h2>
+          <p class="section-kicker">status</p>
+          <h2 id="status-title">Alpha software for local-first builders.</h2>
         </div>
         <div class="status-panel">
-          <p data-i18n="statusBody">Melix is early, explicit, and local-first. The product is built around a concrete developer workflow: serve the model on your Mac, tune or attach an adapter, benchmark the run, evaluate the output, and inspect the evidence locally.</p>
-          <a class="btn btn-primary" href="https://github.com/Keith-CY/melix" data-i18n="statusCta">Inspect the repository</a>
+          <p>Melix is early, explicit, and local-first. The product is built around a concrete developer workflow: serve the model on your Mac, tune or attach an adapter, benchmark the run, evaluate the output, and inspect the evidence locally.</p>
+          <a class="btn btn-primary" href="#github" data-site-link="github">Inspect the repository</a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Melix / local AI runtime / Apple Silicon</p>
-      <p data-i18n="footerCredit">Built with love by Random Walk</p>
-      <a href="#top" data-i18n="backTop">Back to top</a>
+      <p>Melix / local MLX studio / Apple Silicon</p>
+      <p>
+        Built with ❤️ by
+        <a href="#random-walk" data-site-link="randomWalk" target="_blank" rel="noreferrer">Random Walk</a>
+      </p>
+      <a href="#top">Back to top</a>
     </footer>
 
+    <script id="site-links" type="application/json">
+      {
+        "github": "https://github.com/Keith-CY/melix",
+        "discussions": "https://github.com/Keith-CY/melix/discussions",
+        "issues": "https://github.com/Keith-CY/melix/issues",
+        "randomWalk": "https://www.random-walk.co.jp"
+      }
+    </script>
     <script src="app.js" defer></script>
   </body>
 </html>

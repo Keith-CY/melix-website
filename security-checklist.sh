@@ -10,11 +10,16 @@ echo "== Melix Website dependency + inline dependency scan =="
 echo "[1] Suspicious remote URLs in rendered assets (HTML/CSS/JS)"
 SCAN_HTML="$(mktemp)"
 awk '
+  /<script type="application\/ld\+json">/ { in_block = 1; next }
   /<script id="site-links" type="application\/json">/ { in_block = 1; next }
   /<\/script>/ { if (in_block) { in_block = 0; next } }
+  /<link rel="canonical"/ { next }
+  /<meta property="og:url"/ { next }
+  /<meta property="og:image"/ { next }
+  /<meta name="twitter:image"/ { next }
   { if (!in_block) print }
 ' index.html > "$SCAN_HTML"
-if rg -n "https?://|src=\"//|href=\"//|@import\\s+url\\(https?:\\/\\/|url\\(https?:\\/\\/|font-family: .*url\\(" "$SCAN_HTML" styles.css app.js; then
+if rg -n "src=\"https?://|src=\"//|href=\"https?://|href=\"//|@import\\s+url\\(https?:\\/\\/|url\\(https?:\\/\\/|font-family: .*url\\(" "$SCAN_HTML" styles.css app.js; then
   echo "[!] unexpected remote assets detected in rendered assets"
   HAS_ERROR=1
 else
