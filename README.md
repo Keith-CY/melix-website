@@ -3,9 +3,12 @@
 This workspace contains a static, production-ready landing page for Melix.
 
 ## Files
-- `index.html` : Main page (中文/English switch, status/loop sections, setup path, CTAs)
+- `index.html` : Default English/x-default page (status/loop sections, setup path, CTAs)
+- `en/index.html` / `zh/index.html` : Static localized pages with language-specific SEO metadata
 - `styles.css` : Custom visual system (no third-party stylesheet)
-- `app.js` : Inline-free interaction layer (language toggle + content binding)
+- `app.js` : Inline-free interaction layer (workflow tab switching)
+- `og-melix.svg` / `og-melix.png` : Open Graph and Twitter preview artwork
+- `sitemap.xml` / `robots.txt` / `llms.txt` : Search, crawler, and AI-readable discovery files
 - `melix-website-copy.json` / `melix-website-copy-and-image-descriptions.md` /
   `melix-website-image-descriptions.csv` : Source text and image-description assets
 
@@ -14,6 +17,17 @@ This workspace contains a static, production-ready landing page for Melix.
 2. Start a local static host:
    - `python3 -m http.server 4173` (from repo root)
    - open `http://localhost:4173`
+
+## SEO verification
+- Run before release:
+  ```bash
+  bun scripts/seo-check.js
+  ```
+- This checks:
+  - root, `/en/`, and `/zh/` pages exist with matching canonical/hreflang metadata,
+  - localized pages include static workflow content,
+  - Open Graph and Twitter metadata use the 1200x630 preview image,
+  - sitemap, robots policy, and `llms.txt` point at the current URL structure.
 
 ## Third-party dependency security posture
 - No frontend JavaScript frameworks/libs are used.
@@ -45,7 +59,7 @@ This workspace contains a static, production-ready landing page for Melix.
   3. Confirm branch filter includes `main` and automatic production deployments are enabled.
   4. Push a tiny commit to `main`.
   5. In Vercel dashboard, verify a new Production deployment was created.
-  6. Open `https://www.melix.run` and confirm the site content and latest status metadata update.
+  6. Open `https://www.melix.run`, `https://www.melix.run/en/`, and `https://www.melix.run/zh/` and confirm the site content and latest status metadata update.
 
 ### Scripted deployment check (optional)
 - Run after each deployment-related push:

@@ -137,7 +137,7 @@ input {
   font-family: var(--font-display);
   font-size: clamp(31px, 3vw, 45px);
   font-weight: 900;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
   line-height: 1;
 }
 
@@ -159,6 +159,7 @@ input {
 .nav-links a,
 .github-link,
 .header-cta,
+.language-toggle,
 .btn,
 .section-label,
 .local-badge {
@@ -201,6 +202,17 @@ input {
 .github-link {
   position: relative;
   padding-left: 22px;
+}
+
+.language-toggle {
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  padding: 10px 12px;
+}
+
+.language-toggle:hover,
+.language-toggle:focus-visible {
+  background: var(--lime);
 }
 
 .github-link::before {
@@ -246,7 +258,7 @@ h1 {
   font-family: var(--font-display);
   font-size: clamp(56px, 6vw, 94px);
   line-height: 0.98;
-  letter-spacing: -0.055em;
+  letter-spacing: 0;
   font-weight: 900;
 }
 
@@ -255,7 +267,7 @@ h1 {
   max-width: 600px;
   font-size: clamp(18px, 1.35vw, 21px);
   line-height: 1.45;
-  letter-spacing: -0.018em;
+  letter-spacing: 0;
 }
 
 .hero-lede {
@@ -707,7 +719,7 @@ th {
   font-family: var(--font-display);
   font-size: clamp(33px, 3.3vw, 54px);
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
 }
 
 .operator-intro {
@@ -859,7 +871,7 @@ th {
   font-family: var(--font-display);
   font-size: clamp(27px, 2.25vw, 38px);
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
 }
 
 .operator-path-cell p,
@@ -1051,7 +1063,7 @@ th {
   font-family: var(--font-display);
   font-size: clamp(38px, 5vw, 82px);
   line-height: 0.98;
-  letter-spacing: -0.055em;
+  letter-spacing: 0;
 }
 
 .section-heading {
@@ -1103,7 +1115,7 @@ th {
 .thesis-grid h3,
 .spec-grid h3 {
   font-size: 24px;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 
 .thesis-grid p,
@@ -1152,7 +1164,7 @@ th {
   display: block;
   margin-bottom: 10px;
   font-size: clamp(21px, 2.3vw, 34px);
-  letter-spacing: -0.05em;
+  letter-spacing: 0;
 }
 
 .ledger-row em {
@@ -1181,6 +1193,10 @@ th {
   padding: clamp(26px, 4vw, 48px);
 }
 
+.ledger-panel[hidden] {
+  display: none;
+}
+
 .detail-label {
   display: inline-flex;
   gap: 8px;
@@ -1206,7 +1222,7 @@ th {
   font-family: var(--font-display);
   font-size: clamp(32px, 4vw, 62px);
   line-height: 1;
-  letter-spacing: -0.055em;
+  letter-spacing: 0;
 }
 
 .ledger-detail p {
@@ -1326,8 +1342,24 @@ th {
   border-bottom-color: currentColor;
 }
 
+.footer-links {
+  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
 .site-footer > a {
   justify-self: end;
+}
+
+html[lang="zh-Hans"] h1,
+html[lang="zh-Hans"] h2,
+html[lang="zh-Hans"] .ledger-detail h3 {
+  font-family: var(--font-body);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 1100px) {
@@ -1547,6 +1579,11 @@ th {
     font-size: 12px;
   }
 
+  .language-toggle {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
   .section-frame {
     padding-inline: 20px;
   }
@@ -1597,6 +1634,11 @@ th {
     justify-self: start;
   }
 
+  .footer-links {
+    justify-self: start;
+    justify-content: flex-start;
+  }
+
   .ledger-row {
     grid-template-columns: 42px minmax(0, 1fr);
     padding: 22px 18px;
@@ -1604,5 +1646,10 @@ th {
 
   .ledger-detail {
     min-height: auto;
+  }
+
+  html[lang="zh-Hans"] h1 {
+    font-size: clamp(38px, 10vw, 48px);
+    word-break: normal;
   }
 }
