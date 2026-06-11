@@ -7,8 +7,8 @@ Melix is intended for local-first AI builders who want concrete model workflows 
 ## Site
 
 - [Melix homepage](https://www.melix.run/): Public landing page for the Melix local AI runtime.
-- [English homepage](https://www.melix.run/?lang=en): English version of the homepage.
-- [Chinese homepage](https://www.melix.run/?lang=zh): Chinese version of the homepage.
+- [English homepage](https://www.melix.run/en/): English version of the homepage with static English metadata.
+- [Chinese homepage](https://www.melix.run/zh/): Chinese version of the homepage with static Chinese metadata.
 - [Sitemap](https://www.melix.run/sitemap.xml): Search index sitemap with language alternates.
 - [Robots policy](https://www.melix.run/robots.txt): Crawler access policy for the public site.
 
@@ -31,13 +31,20 @@ Melix is intended for local-first AI builders who want concrete model workflows 
 - local AI workflows
 - Apple Silicon
 - macOS-native local AI runtime
+- local AI runtime for macOS
+- Apple Silicon local model serving
 - local model serving
 - LoRA adapter tuning
 - Apple Silicon run benchmarking
 - model output evaluation
 - local-first development
+- 本地 AI 工作流
+- Apple Silicon 本地模型服务
+- LoRA adapter 调优
+- 模型输出评测
 
 ## Optional
 
 - [Logo](https://www.melix.run/logo.svg): Melix brand mark used for the site icon and social metadata.
+- [Social preview image](https://www.melix.run/og-melix.png): Large Open Graph and Twitter preview image.
 - [Web app manifest](https://www.melix.run/site.webmanifest): Browser install and app identity metadata.

@@ -15,6 +15,9 @@
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="Random Walk" />
     <link rel="canonical" href="https://www.melix.run/" />
+    <link rel="alternate" hreflang="en" href="https://www.melix.run/en/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.melix.run/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.melix.run/" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:title" content="Melix | Local MLX Workflows on Apple Silicon" />
@@ -25,15 +28,21 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.melix.run/" />
     <meta property="og:site_name" content="Melix" />
-    <meta property="og:image" content="https://www.melix.run/logo.svg" />
-    <meta property="og:image:alt" content="Melix logo" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:image" content="https://www.melix.run/og-melix.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Melix local MLX studio workflow preview" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Melix | Local MLX Workflows on Apple Silicon" />
     <meta
       name="twitter:description"
       content="A local MLX studio for model serving, LoRA tuning, benchmarking, and evaluation workflows on Apple Silicon."
     />
-    <meta name="twitter:image" content="https://www.melix.run/logo.svg" />
+    <meta name="twitter:image" content="https://www.melix.run/og-melix.png" />
+    <meta name="twitter:image:alt" content="Melix local MLX studio workflow preview" />
     <meta name="theme-color" content="#fdfbf7" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -59,7 +68,8 @@
             "@id": "https://www.melix.run/#organization",
             "name": "Random Walk",
             "url": "https://www.melix.run/",
-            "logo": "https://www.melix.run/logo.svg"
+            "logo": "https://www.melix.run/logo.svg",
+            "sameAs": ["https://github.com/Keith-CY/melix"]
           },
           {
             "@type": "SoftwareApplication",
@@ -71,6 +81,8 @@
             "url": "https://www.melix.run/",
             "downloadUrl": "https://github.com/Keith-CY/melix",
             "codeRepository": "https://github.com/Keith-CY/melix",
+            "image": "https://www.melix.run/og-melix.png",
+            "softwareRequirements": "Apple Silicon Mac running macOS",
             "description": "A local MLX workflow studio for Apple Silicon developers to serve models, train LoRA adapters, benchmark runs, and evaluate outputs on macOS.",
             "offers": {
               "@type": "Offer",
@@ -108,6 +120,7 @@
       <div class="header-actions">
         <a class="header-cta" href="#docs">Get Started <span aria-hidden="true">-&gt;</span></a>
         <a class="github-link" href="#github" data-site-link="github" rel="noreferrer">GitHub</a>
+        <a class="language-toggle" href="/zh/" hreflang="zh-Hans">中文</a>
       </div>
     </header>
 
@@ -396,29 +409,77 @@
 
         <div class="ledger-layout">
           <div class="ledger-list" role="tablist" aria-label="Melix workflow phases">
-            <button class="ledger-row active" type="button" role="tab" aria-selected="true" data-ledger="serve">
+            <button class="ledger-row active" type="button" role="tab" aria-selected="true" aria-controls="ledger-serve" data-ledger="serve">
               <span>01</span>
               <strong>Model serving</strong>
               <em>local endpoint / model config / native Apple Silicon target</em>
             </button>
-            <button class="ledger-row" type="button" role="tab" aria-selected="false" data-ledger="benchmark">
+            <button class="ledger-row" type="button" role="tab" aria-selected="false" aria-controls="ledger-benchmark" data-ledger="benchmark">
               <span>02</span>
               <strong>Apple Silicon run benchmarking</strong>
               <em>throughput / latency / memory pressure</em>
             </button>
-            <button class="ledger-row" type="button" role="tab" aria-selected="false" data-ledger="lora">
+            <button class="ledger-row" type="button" role="tab" aria-selected="false" aria-controls="ledger-lora" data-ledger="lora">
               <span>03</span>
               <strong>LoRA adapter workflow</strong>
               <em>dataset / rank / checkpoint tracking</em>
             </button>
-            <button class="ledger-row" type="button" role="tab" aria-selected="false" data-ledger="evaluate">
+            <button class="ledger-row" type="button" role="tab" aria-selected="false" aria-controls="ledger-evaluate" data-ledger="evaluate">
               <span>04</span>
               <strong>Evaluation runs</strong>
               <em>eval set / output score / regression delta</em>
             </button>
           </div>
 
-          <aside class="ledger-detail" id="ledgerDetail" aria-live="polite"></aside>
+          <aside class="ledger-detail" id="ledgerDetail" aria-live="polite">
+            <article class="ledger-panel active" id="ledger-serve" role="tabpanel" data-ledger-panel="serve">
+              <span class="detail-label">01 / serve</span>
+              <h3>Expose MLX models as working local endpoints.</h3>
+              <p>Melix keeps model configuration, native Apple Silicon target, memory profile, and localhost routing in one place so app loops can call the same local MLX runtime repeatedly.</p>
+              <div class="detail-stats">
+                <div class="detail-stat"><span>endpoint</span><strong>localhost:8080</strong></div>
+                <div class="detail-stat"><span>model</span><strong>Mistral-7B-Instruct-v0.3</strong></div>
+                <div class="detail-stat positive"><span>target</span><strong>MLX / Metal</strong></div>
+              </div>
+              <pre class="detail-command"><code>$ melix serve --runtime mlx --model Mistral-7B-Instruct-v0.3</code></pre>
+            </article>
+
+            <article class="ledger-panel" id="ledger-benchmark" role="tabpanel" data-ledger-panel="benchmark" hidden>
+              <span class="detail-label">02 / benchmark</span>
+              <h3>Compare throughput, latency, and memory pressure.</h3>
+              <p>Run local benchmark profiles across MLX models, adapters, and settings before deciding which loop is actually better on the Mac in front of you.</p>
+              <div class="detail-stats">
+                <div class="detail-stat"><span>tokens/sec</span><strong>112.6</strong></div>
+                <div class="detail-stat"><span>p95 latency</span><strong>112 ms</strong></div>
+                <div class="detail-stat positive"><span>memory</span><strong>18.4 GB</strong></div>
+              </div>
+              <pre class="detail-command"><code>$ melix benchmark run --suite local-loop --compare baseline</code></pre>
+            </article>
+
+            <article class="ledger-panel" id="ledger-lora" role="tabpanel" data-ledger-panel="lora" hidden>
+              <span class="detail-label">03 / lora</span>
+              <h3>Track adapters as local project artifacts.</h3>
+              <p>LoRA runs stay tied to dataset path, rank, checkpoint, and serve-time comparison instead of becoming loose files scattered across terminals and notebooks.</p>
+              <div class="detail-stats">
+                <div class="detail-stat"><span>adapter</span><strong>support-tone-lora-r16</strong></div>
+                <div class="detail-stat"><span>rank</span><strong>16</strong></div>
+                <div class="detail-stat positive"><span>checkpoint</span><strong>4200</strong></div>
+              </div>
+              <pre class="detail-command"><code>$ melix lora train --dataset ./data/support --rank 16 --checkpoint local</code></pre>
+            </article>
+
+            <article class="ledger-panel" id="ledger-evaluate" role="tabpanel" data-ledger-panel="evaluate" hidden>
+              <span class="detail-label">04 / evaluate</span>
+              <h3>Score outputs before the workflow moves.</h3>
+              <p>Evaluation lives beside the runtime: offline eval sets, regression deltas, and output notes can be compared before a prompt, model, or adapter change ships.</p>
+              <div class="detail-stats">
+                <div class="detail-stat"><span>eval set</span><strong>regression-core</strong></div>
+                <div class="detail-stat"><span>pass rate</span><strong>92.4%</strong></div>
+                <div class="detail-stat positive"><span>delta</span><strong>+7.4%</strong></div>
+              </div>
+              <pre class="detail-command"><code>$ melix eval export --format report.md,json</code></pre>
+            </article>
+          </aside>
         </div>
       </section>
 
@@ -594,7 +655,11 @@
         Built with ❤️ by
         <a href="#random-walk" data-site-link="randomWalk" target="_blank" rel="noreferrer">Random Walk</a>
       </p>
-      <a href="#top">Back to top</a>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="#top">Back to top</a>
+      </nav>
     </footer>
 
     <script id="site-links" type="application/json">
